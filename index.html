@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel FIKARJ</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://fgtewfszndrcthsexeck.supabase.co; frame-src 'self' about: blob:; object-src 'none'; base-uri 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FIKARJ">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#0a0a0a;color:#f2f4f5;font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+.center{min-height:100%;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{width:100%;max-width:380px;background:#fff;color:#0a0a0a;border-radius:12px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.card img{display:block;width:96px;height:96px;margin:0 auto 8px;border-radius:8px}
+h1{font-size:20px;text-align:center;margin:0 0 4px}
+p.sub{font-size:13px;color:#5c646c;text-align:center;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input[type=email],input[type=password]{width:100%;padding:12px;font-size:16px;border:1px solid #c5ccd2;border-radius:8px}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;margin-top:16px;padding:12px;font-size:16px;font-weight:600;color:#fff;background:#00802f;border:0;border-radius:8px}
+.btn:disabled{opacity:.6}
+.link{background:none;border:0;color:#007bb0;font-size:13px;padding:6px 0;text-decoration:underline}
+.links{display:flex;justify-content:space-between;margin-top:8px;flex-wrap:wrap}
+.msg{margin-top:12px;font-size:13px;padding:10px;border-radius:8px;display:none}
+.msg.err{display:block;background:#fbe6eb;color:#7a0019}
+.msg.ok{display:block;background:#e0f5e7;color:#00461a}
+#app{display:none;height:100%;flex-direction:column}
+#bar{flex:0 0 auto;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 10px;background:#0a0a0a;font-size:13px;border-bottom:1px solid #222}
+#bar .who{opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bar button{background:#222;color:#f2f4f5;border:1px solid #444;border-radius:6px;padding:5px 10px;font-size:13px}
+#frame{flex:1 1 auto;width:100%;border:0;background:#fff}
+#admin{display:none;max-width:520px;margin:24px auto;padding:16px;background:#fff;color:#0a0a0a;border-radius:12px}
+#admin input[type=file]{margin:8px 0;max-width:100%}
+</style>
+</head>
+<body>
+<div class="center" id="login">
+  <form class="card" id="f" autocomplete="on">
+    <img src="icon-192.png" alt="Logomarca da FIKARJ">
+    <h1>Painel FIKARJ</h1>
+    <p class="sub">Acesso restrito à diretoria</p>
+    <label for="em">E-mail</label>
+    <input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Senha</label>
+    <input id="pw" type="password" autocomplete="current-password" minlength="8" required>
+    <button class="btn" id="go" type="submit">Entrar</button>
+    <div class="links">
+      <button type="button" class="link" id="mk">Primeiro acesso: criar senha</button>
+      <button type="button" class="link" id="fg">Esqueci a senha</button>
+    </div>
+    <div class="msg" id="msg" role="alert"></div>
+  </form>
+</div>
+<div id="app">
+  <div id="bar"><span class="who" id="who"></span><span><button id="upd" style="display:none">Atualizar painel</button> <button id="out">Sair</button></span></div>
+  <div id="admin">
+    <b>Enviar uma nova versão do painel</b>
+    <p style="font-size:13px;margin:6px 0">Escolha o arquivo .html do painel. Ele substitui a versão atual para todos os acessos autorizados.</p>
+    <input type="file" id="file" accept=".html,text/html">
+    <div><button class="btn" id="send" style="width:auto;padding:8px 16px;margin-top:6px">Enviar</button> <button class="link" id="cancel">Cancelar</button></div>
+    <div class="msg" id="amsg"></div>
+  </div>
+  <iframe id="frame" title="Painel FIKARJ"></iframe>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>
