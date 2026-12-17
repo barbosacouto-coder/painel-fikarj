@@ -39,6 +39,41 @@ button{font:inherit;cursor:pointer}
 #frame{flex:1 1 auto;width:100%;border:0;background:#fff}
 #admin{display:none;max-width:520px;margin:24px auto;padding:16px;background:#fff;color:#0a0a0a;border-radius:12px}
 #admin input[type=file]{margin:8px 0;max-width:100%}
+/* Impressão do histórico do atleta (historico-pdf.js) */
+#printOut{display:none}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  html,body{height:auto;background:#fff !important;color:#000}
+  body.imprimindo>*:not(#printOut){display:none !important}
+  body.imprimindo #printOut{display:block}
+  #printOut{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;font-size:11px;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printOut .topo{display:flex;align-items:center;gap:10px;border-bottom:2px solid #00802f;padding-bottom:6px;margin-bottom:10px}
+  #printOut .topo img{width:42px;height:42px;border-radius:6px}
+  #printOut .org{font-weight:700;font-size:12px}
+  #printOut .doc{font-size:11px;color:#444}
+  #printOut h1{font-size:19px;margin:4px 0 8px}
+  #printOut h2{font-size:13px;margin:12px 0 5px}
+  #printOut .kpis{display:flex;gap:8px;margin-bottom:8px}
+  #printOut .kpi{flex:1;border:1px solid #bbb;border-radius:6px;padding:6px 8px}
+  #printOut .kpi b{display:block;font-size:16px}
+  #printOut .kpi span{font-size:10px;color:#444}
+  #printOut dl.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0 0 4px}
+  #printOut dt{color:#444}
+  #printOut dd{margin:0;font-weight:600}
+  #printOut table{width:100%;border-collapse:collapse;font-size:10px}
+  #printOut th{background:#e8ecf2;text-align:left;border:1px solid #bbb;padding:4px 5px}
+  #printOut td{border:1px solid #ccc;padding:4px 5px;vertical-align:top}
+  #printOut .num{text-align:right;white-space:nowrap}
+  #printOut tr{break-inside:avoid}
+  #printOut thead{display:table-header-group}
+  #printOut .cor{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+  #printOut .med{display:inline-block;min-width:24px;text-align:center;border:1px solid #999;border-radius:10px;padding:0 5px;font-weight:700}
+  #printOut .med.ouro{background:#f6e7b0;border-color:#c4951a}
+  #printOut .med.prata{background:#e4e8ee;border-color:#8591a1}
+  #printOut .med.bronze{background:#f1d6c4;border-color:#b0663a}
+  #printOut .qtd{font-size:10px;color:#444;margin-top:4px}
+  #printOut .rodape{margin-top:12px;font-size:9px;color:#555;border-top:1px solid #bbb;padding-top:4px}
+}
 </style>
 </head>
 <body>
@@ -72,5 +107,6 @@ button{font:inherit;cursor:pointer}
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script src="app.js"></script>
+<script src="historico-pdf.js"></script>
 </body>
 </html>
